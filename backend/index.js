@@ -2,12 +2,25 @@ const express = require('express');
 const cors = require('cors');
 
 const PORT = process.env.PORT || 3000;
-const ORIGEN_WEB = process.env.ORIGEN_WEB || 'http://localhost:5173';
+const origenesPermitidos = [
+  'http://localhost:5173',
+  'https://tiendasimple-tp2-iota.vercel.app',
+  process.env.ORIGEN_WEB
+].filter(Boolean);
 
 const app = express();
-app.use(cors({ origin: ORIGEN_WEB }));
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || origenesPermitidos.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('No permitido por CORS'));
+      }
+    }
+  })
+);
 app.use(express.json());
-
 
 const productos = [
   { id: 1, nombre: "Auriculares Inalámbricos", precio: 45000, descripcion: "Auriculares Bluetooth con cancelación de ruido y gran autonomía." },
