@@ -1,0 +1,7 @@
+export const productos = [
+  { id: 1, nombre: "Auriculares Inalámbricos", precio: 45000, descripcion: "Auriculares Bluetooth con cancelación de ruido y gran autonomía." },
+  { id: 2, nombre: "Teclado Mecánico 60%", precio: 65000, descripcion: "Teclado compacto RGB con switches mecánicos de alta durabilidad." },
+  { id: 3, nombre: "Mouse Ergonómico", precio: 25000, descripcion: "Diseño ergonómico vertical para reducir la fatiga en largas jornadas." },
+  { id: 4, nombre: "Monitor 24 pulgadas", precio: 180000, descripcion: "Pantalla Full HD IPS con tasa de refresco de 100Hz." },
+  { id: 5, nombre: "Webcam HD", precio: 35000, descripcion: "Cámara web con resolución 1080p ideal para clases y videollamadas." }
+];
